@@ -9,7 +9,14 @@
 
 ## What is an Event Hub and how does it help you?
 
+Let's just say you are building a full stack web application. You have an ASP.Net Core web application and an API (Application Program Interface) and you have chosen Azure as your cloud provider. Pretend you've built this web app for a large online retailer like Takealot and black Friday is just around the corner. Usually your site sees minimal traffic but on black Friday you are expecting around 10x the usual number of users. This means each database transaction will hit your DB all at once causing crashes, API failure and more. But with Event Hubs the API simply hands the payload over which accepts messages in milliseconds and immediately returns a 200 OK to the client. The actual write to SSMS happens in the background. Event Hubs in a nutshell act as a shock absorber allowing your database to pull messages, requests etc. at a more controlled pace. Event Hubs can also continue storing data if your database goes down. While you bring it back online your users can continue making requests. Lastly it enables real time analytics:
+With Event Hubs: Event Hubs uses a Publish-Subscribe model with Consumer Groups. You can tap into the same stream of live inventory events with multiple independent systems simultaneously without touching SSMS:
 
+- Consumer 1 (Worker Service): Batches events and writes them into SSMS for persistent record-keeping.
+
+- Consumer 2 (Azure Stream Analytics): Analyzes stock movement in real-time to detect fraudulent scans or sudden stockouts and triggers instant alerts.
+
+- Consumer 3 (Power BI / Dashboard): Renders live, moving charts of store activity as events flow past.
 
 ## Creating a resource group
 1. Sign in to your Azure Portal and create a Resource Group.
